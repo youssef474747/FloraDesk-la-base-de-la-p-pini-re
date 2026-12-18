@@ -45,14 +45,14 @@ CREATE TABLE commande(
 );
 CREATE TABLE fournisseur_plante(
     fournisseur_id INT NOT NULL ,
-    plant_id INT NOT NULL ,
+    plante_id INT NOT NULL ,
     prix_achat DECIMAL(10,2) NOT NULL ,
     PRIMARY KEY(fournisseur_id , plant_id),
     CHECK(prix_achat > 0) ,
     FOREIGN KEY (fournisseur_id)
     REFERENCES fournisseur(id),
 
-    FOREIGN KEY (plant_id)
+    FOREIGN KEY (plante_id)
     REFERENCES plante(id)
 );
 CREATE TABLE ligne_commande(
@@ -60,7 +60,7 @@ CREATE TABLE ligne_commande(
     plant_id INT NOT NULL ,
     quantite INT NOT NULL ,
     prix_unitaire DECIMAL(10,2) NOT NULL ,
-    
+
     CHECK(prix_unitaire >0),
     CHECK(quantite >= 1),
     

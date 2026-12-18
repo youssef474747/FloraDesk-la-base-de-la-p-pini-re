@@ -1,7 +1,6 @@
 
 USE floradesk;
 
--- 1. CATEGORIES (5)
 INSERT INTO categorie (id, nom) VALUES
 (1, 'Interieur'),
 (2, 'Exterieur'),
@@ -10,7 +9,7 @@ INSERT INTO categorie (id, nom) VALUES
 (5, 'Grimpante');
 
 
--- 2. FOURNISSEURS (4)
+
 INSERT INTO fournisseur (id, nom, ville, telephone) VALUES
 (1, 'Pepiniere Atlas', 'Fes', '0612345678'),
 (2, 'Green Garden', 'Rabat', '0623456789'),
@@ -18,7 +17,6 @@ INSERT INTO fournisseur (id, nom, ville, telephone) VALUES
 (4, 'Nature Plus', 'Casablanca', '0645678901');
 
 
--- 3. CLIENTS (8)
 INSERT INTO client (id, nom, ville, telephone, email) VALUES
 (1, 'Ahmed Benali', 'Fes', '0611111111', 'ahmed@gmail.com'),
 (2, 'Sara Amrani', 'Rabat', '0622222222', 'sara@gmail.com'),
@@ -30,9 +28,8 @@ INSERT INTO client (id, nom, ville, telephone, email) VALUES
 (8, 'Imane Saidi', 'Agadir', '0688888888', 'imane@gmail.com');
 
 
--- 4. PLANTES (15)
-INSERT INTO plante (id, nom, prix_vente, stock, seuil_alerte, categorie_id)
-VALUES
+
+INSERT INTO plante (id, nom, prix_vente, stock, seuil_alerte, categorie_id) VALUES
 (1, 'Monstera', 150.00, 12, 5, 1),
 (2, 'Ficus', 120.00, 3, 5, 1),
 (3, 'Aloe Vera', 45.00, 20, 5, 1),
@@ -50,7 +47,6 @@ VALUES
 (15, 'Dracaena', 110.00, 0, 5, 1);
 
 
--- 5. COMMANDES (10)
 INSERT INTO commande (id, date_commande, statut, client_id)
 VALUES
 (1, '2026-11-01', 'livrée', 1),
@@ -64,10 +60,7 @@ VALUES
 (9, '2026-11-20', 'annulée', 1),
 (10, '2026-11-22', 'livrée', 3);
 
-
--- 6. FOURNISSEUR_PLANTE (15 associations minimum)
-INSERT INTO fournisseur_plante (fournisseur_id, plant_id, prix_achat)
-VALUES
+INSERT INTO fournisseur_plante (fournisseur_id, plant_id, prix_achat) VALUES
 (1, 1, 90.00),
 (1, 2, 70.00),
 (1, 3, 25.00),
@@ -85,9 +78,8 @@ VALUES
 (4, 15, 65.00);
 
 
--- 7. LIGNE_COMMANDE (10 lignes minimum)
-INSERT INTO ligne_commande (commande_id, plant_id, quantite, prix_unitaire)
-VALUES
+INSERT INTO ligne_commande (commande_id, plante_id, quantite, prix_unitaire)VALUES
+
 (1, 1, 2, 150.00),
 (2, 2, 1, 120.00),
 (3, 3, 3, 45.00),
