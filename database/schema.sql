@@ -60,6 +60,7 @@ CREATE TABLE ligne_commande(
     plant_id INT NOT NULL ,
     quantite INT NOT NULL ,
     prix_unitaire DECIMAL(10,2) NOT NULL ,
+    
     CHECK(prix_unitaire >0),
     CHECK(quantite >= 1),
     

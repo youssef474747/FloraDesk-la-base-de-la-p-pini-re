@@ -37,7 +37,7 @@ CREATE TABLE commande(
     date_commande DATE NOT NULL ,
     statut VARCHAR(20) NOT NULL,
     client_id INT NOT NULL,
-    CHECK (statut IN ('en attente', 'livrÃ©e', 'annulÃ©e')),
+    CHECK (statut IN ('en attente', 'livrée', 'annulée')),
 
     FOREIGN KEY (client_id)
     REFERENCES client(id)
